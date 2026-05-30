@@ -1,2 +1,2 @@
 # AppetiteSenseAI
-Backend repository for Noodiyos Mood Chef AI integration (Java, Python, Node.js).
+Backend repository for Noodiyos Appetite Sense AI integration (Java, Python, Node.js).
