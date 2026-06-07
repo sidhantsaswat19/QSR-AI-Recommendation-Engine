@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # 1. Main Business Logic (Java)
+  java-api:
+    build: ./services/java-api
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - AI_BRIDGE_URL=http://node-bridge:3000
+    depends_on:
+      - postgres-db
+
+  # 2. AI Model Core (Python)
+  python-ml:
+    build: ./services/python-ml
+    # Volume mounting enables Hot Reloading for local Python development
+    volumes:
+      - ./services/python-ml:/app
+    ports:
+      - "5000:5000"
+    environment:
+      - MODEL_PATH=/app/models/mood_model.pkl
+
+  # 3. AI Integration Layer (Node.js)
+  node-bridge:
+    build: ./services/node-bridge
+    # Volume mounting for Node Hot Reloading
+    volumes:
+      - ./services/node-bridge:/app
+    ports:
+      - "3000:3000"
+    environment:
+      - PYTHON_AI_URL=http://python-ml:5000
+    depends_on:
+      - python-ml
+
+  # 4. Shared Database
+  postgres-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: noodiyos_user
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: appetite_sense
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
