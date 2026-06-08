@@ -59,18 +59,39 @@ app.post("/chat", async (req, res) => {
   }
 });
 
-// SSE Streaming Endpoint
-app.get("/stream", (req, res) => {
-  res.setHeader("Content-Type", "text/event-stream");
-  res.setHeader("Cache-Control", "no-cache");
-  res.setHeader("Connection", "keep-alive");
+app.get("/stream", async (req, res) => {
+  try {
+    res.setHeader("Content-Type", "text/event-stream");
+    res.setHeader("Cache-Control", "no-cache");
+    res.setHeader("Connection", "keep-alive");
 
-  res.write("data: Node Bridge Connected\n\n");
+    const stream = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "user",
+          content: "Reply with exactly: Streaming Working"
+        }
+      ],
+      stream: true
+    });
 
-  setTimeout(() => {
-    res.write("data: Streaming Test Successful\n\n");
+    for await (const chunk of stream) {
+      const content = chunk.choices?.[0]?.delta?.content;
+
+      if (content) {
+        res.write(`data: ${content}\n\n`);
+      }
+    }
+
     res.end();
-  }, 1000);
+
+  } catch (error) {
+    console.error(error);
+
+    res.write(`data: Error - ${error.message}\n\n`);
+    res.end();
+  }
 });
 
 const PORT = process.env.PORT || 3000;
