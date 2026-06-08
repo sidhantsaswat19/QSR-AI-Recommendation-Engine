@@ -32,11 +32,31 @@ app.get("/health", (req, res) => {
 
 // AI Chat Endpoint
 app.post("/chat", async (req, res) => {
-  res.json({
-    status: "ready",
-    message:
-      "OpenAI integration configured. Awaiting API credentials for live testing.",
-  });
+  try {
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "user",
+          content: "Reply with exactly: OK"
+        }
+      ],
+      max_tokens: 5
+    });
+
+    res.json({
+      success: true,
+      reply: response.choices[0].message.content
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
 });
 
 // SSE Streaming Endpoint
