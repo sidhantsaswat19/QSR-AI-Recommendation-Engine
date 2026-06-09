@@ -31,7 +31,7 @@ app.get("/health", (req, res) => {
 });
 
 // AI Chat Endpoint
-app.post("/chat", async (req, res) => {
+/*app.post("/chat", async (req, res) => {
   try {
     const response = await openai.chat.completions.create({
       model: "gpt-4o-mini",
@@ -56,6 +56,27 @@ app.post("/chat", async (req, res) => {
       success: false,
       error: error.message
     });
+  }
+});*/
+app.post("/process", async (req, res) => {
+  try {
+    const userData = req.body;
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [
+        {
+          role: "user",
+          content: `Given this user data, recommend a menu item: ${JSON.stringify(userData)}`
+        }
+      ],
+      max_tokens: 100
+    });
+    res.json({
+      success: true,
+      recommendation: response.choices[0].message.content
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
   }
 });
 
