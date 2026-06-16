@@ -1,5 +1,6 @@
 package com.noodiyos.api;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.client.RestClientException;
@@ -12,7 +13,8 @@ public class RoutingController {
     private final RestTemplate restTemplate = new RestTemplate();
 
     // Use Internal Docker DNS instead of localhost
-    private final String nodeBridgeUrl = "http://node-bridge:3000/process";
+    @Value("${AI_Bridge_URL}")
+    private String nodeBridgeUrl;
 
     @PostMapping("/recommend")
     public ResponseEntity<String> getMenuRecommendation(@RequestBody String mockUserData) {
@@ -24,14 +26,15 @@ public class RoutingController {
         } catch (RestClientException e) {
             // FAULT TOLERANCE: Catch timeouts/connection refusals
             // Return a default, standardized menu recommendation so the frontend doesn't crash
-            String defaultFallbackMenu = """
+            /*String defaultFallbackMenu = """
                 {
                     "status": "degraded_service",
                     "error": "AI Engine Unreachable",
                     "recommendation": "Default: Classic Shoyu Ramen Bowl"
                 }
                 """;
-            return ResponseEntity.ok(defaultFallbackMenu);
+            return ResponseEntity.ok(defaultFallbackMenu);*/
+            throw e;
         }
     }
 }

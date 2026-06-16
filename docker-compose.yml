@@ -4,9 +4,12 @@ services:
     build: ./services/java-api
     ports:
       - "8080:8080"
+    env_file:
+      - .env
     environment:
       - SPRING_PROFILES_ACTIVE=dev
-      - AI_BRIDGE_URL=http://node-bridge:3000
+      - AI_BRIDGE_URL=http://node-bridge:3000/process
+      - DB_HOST=postgres-db
     depends_on:
       - postgres-db
 
@@ -37,10 +40,8 @@ services:
   # 4. Shared Database
   postgres-db:
     image: postgres:15-alpine
-    environment:
-      POSTGRES_USER: noodiyos_user
-      POSTGRES_PASSWORD: password123
-      POSTGRES_DB: appetite_sense
+    env_file:
+      - .env
     ports:
       - "5432:5432"
     volumes:
