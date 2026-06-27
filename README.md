@@ -24,5 +24,5 @@ Standardize your environment using Docker Compose. This will spin up all service
 
 1. **Clone the repository:**
 ```bash
-   git clone [https://github.com/Noodiyos-techteam/AppetiteSenseAI_BackEnd](https://github.com/Noodiyos-techteam/AppetiteSenseAI_BackEnd)
-   cd AppetiteSenseAI_BackEnd
+   git clone [https://github.com/sidhantsaswat19/QSR-AI-Recommendation-Engine](https://github.com/sidhantsaswat19/QSR-AI-Recommendation-Engine)
+   cd QSR-AI-Recommendation-Engine
