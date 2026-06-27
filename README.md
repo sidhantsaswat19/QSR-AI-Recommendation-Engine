@@ -1,7 +1,7 @@
 
-# Appetite Sense AI - Noodiyos Pvt Ltd
+# QSR-AI-Recommendation-Engine
 
-Appetite Sense AI is an intelligent food-tech platform designed to provide mood-based food recommendations and resource efficiency analytics. This repository houses the polyglot microservices architecture.
+QSR-AI-Recommendation-Engine is an intelligent food-tech platform designed to provide mood-based food recommendations and resource efficiency analytics. This repository houses the polyglot microservices architecture.
 
 ## 🏗 Architecture & Tech Stack
 

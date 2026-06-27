@@ -11,28 +11,28 @@ public class RestaurantMenu {
     private String flavorProfile;
     private Double price;
 
-    private Long getId() {
+    public Long getId() {
         return id;
     }
-    private String getItemName() {
+    public String getItemName() {
         return itemName;
     }
-    private String getFlavorProfile() {
+    public String getFlavorProfile() {
         return flavorProfile;
     }
-    private Double getPrice() {
+    public Double getPrice() {
         return price;
     }
-    private void setId(Long id) {
+    public void setId(Long id) {
         this.id = id;
     }
-    private void setItemName(String itemName) {
+    public void setItemName(String itemName) {
         this.itemName = itemName;
     }
-    private void setFlavorProfile(String flavorProfile) {
+    public void setFlavorProfile(String flavorProfile) {
         this.flavorProfile = flavorProfile;
     }
-    private void setPrice(Double price) {
+    public void setPrice(Double price) {
         this.price = price;
     }
 }
